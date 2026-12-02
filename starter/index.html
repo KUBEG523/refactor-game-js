@@ -1,14 +1,64 @@
 <!doctype html>
 <html lang="pl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ucieczka z serwerowni</title>
-  <script src="app.js" defer></script>
-</head>
-<body>
-  <h1>Ucieczka z serwerowni</h1>
-  <p>Otwórz konsolę dewelopera (F12 → Console) i wpisz <code>pomoc()</code>.</p>
-  <p>Kod edytuj w app.js. Po zapisaniu odśwież stronę.</p>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ucieczka z serwerowni typescript</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <h1>Ucieczka z serwerowni</h1>
+    <header>
+      <div id="status-container">
+        <h2>Status</h2>
+        <p id="energy"></p>
+        <p id="items"></p>
+        <p id="power"></p>
+        <p id="game-state"></p>
+      </div>
+
+      <div id="map-container">
+        <h2>Mapa</h2>
+        <p id="map"></p>
+      </div>
+    </header>
+
+    <main>
+      <h2 id="room"></h2>
+      <p id="description"></p>
+
+      <h3>Mapa</h3>
+      <div id="map">
+        <div>Recepcja</div>
+        <div>Magazyn</div>
+        <div>Serwerownia</div>
+        <div>Wyjście</div>
+      </div>
+    </main>
+
+    <section id="messages">
+      <div id="message-box">
+        <p id="message"></p>
+      </div>
+    </section>
+
+    <section id="controls-main">
+      <dvi id="controls-1">
+        <button id="left">idz w lewo</button>
+        <button id="right">idz w prawo</button>
+        <button id="Checkoutitout">rozejrzyj sie</button>
+      </dvi>
+
+      <div id="controls-2">
+        <button id="card">Weż karte</button>
+        <button id="fuse">Weź bezpeicznik</button>
+        <button id="repair">Napraw zasilanie</button>
+        <button id="exit">Otworz drzwii</button>
+      </div>
+      <div id="controls-3">
+        <button id="restart">Zresetuj</button>
+      </div>
+    </section>
+  </body>
 </html>

@@ -1,0 +1,44 @@
+body {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 0 12px;
+}
+
+header,
+main,
+#messages,
+#controls-main {
+  border: 1px solid;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+main h3 {
+  text-align: center;
+}
+
+#map {
+  display: grid;
+  grid-template-columns: repeat(4, 105px);
+  justify-content: center;
+  gap: 8px;
+}
+
+#map > div {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid;
+  background-color: #e4d7f5;
+}
+
+#map > .active {
+  background-color: #65418a;
+  color: white;
+  font-weight: bold;
+}
+
+#controls-main {
+  display: grid;
+  gap: 8px;
+}
