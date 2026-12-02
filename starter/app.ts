@@ -67,7 +67,6 @@ function buttonblock(): void {
 }
 
 function updatePage(): void {
-  
   const map: string[] = rooms.map((room, roomplace) =>
     roomplace === player.roomid ? "[" + room.name + "]" : room.name,
   );
@@ -85,10 +84,9 @@ function updatePage(): void {
   );
   htmltext("game-state", "Status gry: " + player.status);
 
-  
   document.querySelectorAll("#map > div").forEach((box, currentroomF) => {
-  box.classList.toggle("activ", currentroomF === player.roomid);
-});
+    box.classList.toggle("active", currentroomF === player.roomid);
+  });
 
   buttonblock();
 }
