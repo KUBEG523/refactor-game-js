@@ -29,11 +29,11 @@ main h3 {
   display: grid;
   place-items: center;
   border: 1px solid;
-  background-color: #e4d7f5;
+  background-color: #b6a2cf;
 }
 
 #map > .active {
-  background-color: #65418a;
+  background-color: #7932c4;
   color: white;
   font-weight: bold;
 }

@@ -48,8 +48,7 @@ const rooms: room[] = [
   },
 ];
 
-// kod uniwersalny i wielo funkcyjnny (czyli w skrocie wszystko to co nie jest "kodem czysto dal gry") :3
-
+// mewssage box w html
 function htmltext(id: string, text: string): void {
   document.getElementById(id)!.textContent = text;
 }
@@ -67,10 +66,6 @@ function buttonblock(): void {
 }
 
 function updatePage(): void {
-  const map: string[] = rooms.map((room, roomplace) =>
-    roomplace === player.roomid ? "[" + room.name + "]" : room.name,
-  );
-
   htmltext("room", "Nazwa pokoju: " + roomdatareturn().name);
   htmltext("description", checkitout());
   htmltext("energy", "Energia: " + player.energy);
@@ -161,8 +156,6 @@ function endTurn(): void {
   updatePage();
 }
 
-// glowny kod
-
 function startGame(): void {
   player = {
     roomid: 0,
@@ -173,7 +166,7 @@ function startGame(): void {
   };
   htmltext(
     "message",
-    "Początek gry. masz 10 sztuk energii, musisz otworzyc drzwii i uciec z tej przekletej szkoly",
+    "Start gry: masz 10 sztuk energii, znajdz wyjscie z tej placowki",
   );
   updatePage();
 }
@@ -260,3 +253,25 @@ buttoncall("exit", opendoor);
 buttoncall("restart", startGame);
 
 startGame();
+
+/*
+
+⠀⢸⠂⠀⠀⠀⠘⣧⠀⠀⣟⠛⠲⢤⡀⠀⠀⣰⠏⠀⠀⠀⠀⠀⢹⡀
+⠀⡿⠀⠀⠀⠀⠀⠈⢷⡀⢻⡀⠀⠀⠙⢦⣰⠏⠀⠀⠀⠀⠀⠀⢸⠀
+⠀⡇⠀⠀⠀⠀⠀⠀⢀⣻⠞⠛⠀⠀⠀⠀⠻⠀⠀⠀⠀⠀⠀⠀⢸⠀
+⠀⡇⠀⠀⠀⠀⠀⠀⠛⠓⠒⠓⠓⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀
+⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⠀
+⠀⢿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣀⣀⣀⠀⠀⢀⡟⠀
+⠀⠘⣇⠀⠘⣿⠋⢹⠛⣿⡇⠀⠀⠀⠀⣿⣿⡇⠀⢳⠉⠀⣠⡾⠁⠀
+⣦⣤⣽⣆⢀⡇⠀⢸⡇⣾⡇⠀⠀⠀⠀⣿⣿⡷⠀⢸⡇⠐⠛⠛⣿⠀
+⠹⣦⠀⠀⠸⡇⠀⠸⣿⡿⠁⢀⡀⠀⠀⠿⠿⠃⠀⢸⠇⠀⢀⡾⠁⠀
+⠀⠈⡿⢠⢶⣡⡄⠀⠀⠀⠀⠉⠁⠀⠀⠀⠀⠀⣴⣧⠆⠀⢻⡄⠀⠀
+⠀⢸⠃⠀⠘⠉⠀⠀⠀⠠⣄⡴⠲⠶⠴⠃⠀⠀⠀⠉⡀⠀⠀⢻⡄⠀
+⠀⠘⠒⠒⠻⢦⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣤⠞⠛⠒⠛⠋⠁⠀
+⠀⠀⠀⠀⠀⠀⠸⣟⠓⠒⠂⠀⠀⠀⠀⠀⠈⢷⡀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠙⣦⠀⠀⠀⠀⠀⠀⠀⠀⠈⢷⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⣼⣃⡀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣆⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠉⣹⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⡿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡆⠀⠀⠀⠀⠀
+
+*/
