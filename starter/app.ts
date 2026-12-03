@@ -53,10 +53,6 @@ function htmltext(id: string, text: string): void {
   document.getElementById(id)!.textContent = text;
 }
 
-function roomdatareturn(): room {
-  return rooms[player.roomid];
-}
-
 function buttonblock(): void {
   for (const buttons of document.querySelectorAll("button")) {
     if (buttons.id !== "restart") {
@@ -66,7 +62,7 @@ function buttonblock(): void {
 }
 
 function updatePage(): void {
-  htmltext("room", "Nazwa pokoju: " + roomdatareturn().name);
+  htmltext("room", "Nazwa pokoju: " + rooms[player.roomid].name);
   htmltext("description", checkitout());
   htmltext("energy", "Energia: " + player.energy);
   htmltext(
@@ -92,7 +88,7 @@ function updatePage(): void {
 
 //room chceck czy ma item
 function Itemsinroom(): Items | undefined {
-  const iteminroom = roomdatareturn().item;
+  const iteminroom = rooms[player.roomid].item;
 
   if (!iteminroom || player.items.includes(iteminroom)) return undefined;
   if (iteminroom === "fuse" && player.powerOn) return undefined;
@@ -102,7 +98,7 @@ function Itemsinroom(): Items | undefined {
 
 // rozejrzyj()
 function checkitout(): string {
-  const currentroom = roomdatareturn();
+  const currentroom = rooms[player.roomid];
   const iteminroom = Itemsinroom();
   let hint: string = "";
 
@@ -180,7 +176,7 @@ function move(direction: Direction): void {
     return;
   }
   player.roomid = nextRoom;
-  htmltext("message", "Wszedles do: " + roomdatareturn().name);
+  htmltext("message", "Wszedles do: " + rooms[player.roomid].name);
   endTurn();
 }
 
@@ -204,7 +200,7 @@ function takeItem(item: Items): void {
 //naprawa drzwii
 function repairPower(): void {
   if (
-    roomdatareturn().name !== "Serwerownia" ||
+    rooms[player.roomid].name !== "Serwerownia" ||
     !player.items.includes("fuse")
   ) {
     htmltext("message", "żeby naprawić serwerownie trzeba bezpeicznika");
@@ -218,7 +214,7 @@ function repairPower(): void {
 
 // otwieranie drzwii
 function opendoor(): void {
-  if (roomdatareturn().name !== "Wyjście") {
+  if (rooms[player.roomid].name !== "Wyjście") {
     htmltext("message", "Nawet nie jestes przy wyjsciu");
     return;
   }
